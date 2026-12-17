@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Reveal from './Reveal.jsx';
 
 // Set this to your form endpoint (Formspree, Getform, etc.) to start sending sign-ups.
 // While it is '#', the form shows a "not connected yet" message instead of sending.
@@ -37,12 +38,12 @@ function Signup({ role, onRoleChange }) {
 
   return (
     <section id="signup" className="signup">
-      <div className="signup-copy">
+      <Reveal><div className="signup-copy">
         <p className="eyebrow">Your next chapter</p>
         <h2>Let's build<br />something <span>brilliant.</span></h2>
         <p>Join the community connecting ambitious women in tech with teams ready to grow.</p>
-      </div>
-      <form action={FORM_ACTION} method="POST" onSubmit={handleSubmit}>
+      </div></Reveal>
+      <Reveal delay={120}><form action={FORM_ACTION} method="POST" onSubmit={handleSubmit}>
         <h2>Get connected</h2>
         <p className="form-intro">Tell us a little about yourself and we'll take it from here.</p>
 
@@ -63,7 +64,7 @@ function Signup({ role, onRoleChange }) {
 
         <button type="submit" className="btn">Sign up</button>
         <p id="message" role="status">{message}</p>
-      </form>
+      </form></Reveal>
     </section>
   );
 }
